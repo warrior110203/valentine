@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You ❤️</title>
+
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg,#ffd1dc,#ff9eb5);
+      overflow:hidden;
+    }
+
+    .heart{
+      position:absolute;
+      width:12px;
+      height:12px;
+      background:#ff3b6a;
+      transform:rotate(45deg);
+      animation: float 8s linear infinite;
+      opacity:.25;
+    }
+    .heart::before,
+    .heart::after{
+      content:"";
+      position:absolute;
+      width:12px;
+      height:12px;
+      background:inherit;
+      border-radius:50%;
+    }
+    .heart::before{left:-6px;}
+    .heart::after{top:-6px;}
+
+    @keyframes float{
+      from{transform:translateY(100vh) rotate(45deg);}
+      to{transform:translateY(-10vh) rotate(45deg);}
+    }
+
+    .card{
+      background:white;
+      padding:30px 25px;
+      border-radius:20px;
+      width:320px;
+      text-align:center;
+      box-shadow:0 15px 40px rgba(0,0,0,.2);
+      position:relative;
+      animation: openCard 1.2s ease;
+    }
+
+    @keyframes openCard{
+      from{transform:scale(.6) rotateX(40deg); opacity:0;}
+      to{transform:scale(1) rotateX(0); opacity:1;}
+    }
+
+    h1{margin-bottom:10px;}
+    p{line-height:1.5;}
+
+    .question{
+      font-weight:bold;
+      margin-top:15px;
+      opacity:0;
+      transition:.6s;
+    }
+
+    .buttons{
+      margin-top:15px;
+      opacity:0;
+      transition:.6s;
+    }
+
+    button{
+      padding:10px 18px;
+      margin:8px;
+      border:none;
+      border-radius:12px;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    .yes{background:#ff3b6a;color:white;}
+    .no{background:white;border:2px solid #ff3b6a;color:#ff3b6a;position:relative;}
+
+    .success{
+      display:none;
+      margin-top:15px;
+      font-weight:bold;
+      color:#ff2f5a;
+      white-space:pre-line;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="card">
+  <h1>Hey <span id="herName">Neisha</span> ❤️</h1>
+
+  <p id="message"></p>
+
+  <div class="question" id="question">
+    Will you be my girlfriend and my Valentine? ❤️
+  </div>
+
+  <div class="buttons" id="buttons">
+    <button class="yes" id="yesBtn">Yes 😍</button>
+    <button class="no" id="noBtn">No 🙈</button>
+  </div>
+
+  <div class="success" id="success"></div>
+</div>
+
+<script>
+const HER_NAME = "Neisha";
+const YOUR_NAME = "Pascal";
+
+const TEXT =
+"It has been quite a long time since we are back together,\n" +
+"and every moment with you reminds me how special you are to me.\n\n" +
+"So today, from my heart, I want to officially ask you something...";
+
+document.getElementById("herName").textContent = HER_NAME;
+
+const msg = document.getElementById("message");
+let i=0;
+
+function type(){
+  if(i < TEXT.length){
+    msg.textContent += TEXT[i];
+    i++;
+    setTimeout(type,25);
+  }else{
+    document.getElementById("question").style.opacity=1;
+    document.getElementById("buttons").style.opacity=1;
+  }
+}
+type();
+
+document.getElementById("yesBtn").onclick=()=>{
+  const box=document.getElementById("success");
+  box.style.display="block";
+  box.textContent =
+"Thank you " + HER_NAME + " ❤️\n" +
+"Now you are officially my girlfriend and my Valentine.\n" +
+"Love, " + YOUR_NAME + " 💖";
+};
+
+const noBtn=document.getElementById("noBtn");
+noBtn.onmouseover=()=>{
+  const x=Math.random()*200-100;
+  const y=Math.random()*120-60;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+};
+
+const heartsContainer=document.getElementById("hearts");
+for(let j=0;j<20;j++){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(6+Math.random()*5)+"s";
+  heartsContainer.appendChild(h);
+}
+</script>
+
+</body>
+</html>
